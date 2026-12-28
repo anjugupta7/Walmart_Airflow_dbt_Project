@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: orders_enriched
+    description: "Comprehensive enriched orders table joining orders with stores, customers, order items, and products data using Jinja templating."
+    columns:
+      - name: order_id
+        description: "Unique identifier for the order"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_date
+        description: "Date when the order was placed"
+        data_tests:
+          - not_null
+
+      - name: total_amount
+        description: "Total amount of the order"
+        data_tests:
+          - not_null
+          - greater_than:
+              value: 0
+
+      - name: customer_id
+        description: "Reference to customer"
+
+      - name: customer_name
+        description: "Name of the customer"
+
+      - name: email
+        description: "Customer email address"
+
+      - name: phone
+        description: "Customer phone number"
+
+      - name: store_id
+        description: "Reference to the store"
+
+      - name: store_name
+        description: "Name of the store"
+
+      - name: city
+        description: "City where the store is located"
+
+      - name: state
+        description: "State where the store is located"
+
+      - name: country
+        description: "Country where the store is located"
+
+      - name: order_item_id
+        description: "Unique identifier for order line item"
+
+      - name: quantity
+        description: "Quantity of product ordered"
+        data_tests:
+          - greater_than:
+              value: 0
+
+      - name: line_total
+        description: "Total amount for this line item"
+
+      - name: product_id
+        description: "Reference to the product"
+
+      - name: product_name
+        description: "Name of the product"
+
+      - name: category
+        description: "Product category"
+
+      - name: price
+        description: "Unit price of the product"
+
+      - name: processed_at
+        description: "Timestamp when the record was processed"
